@@ -1,0 +1,59 @@
+<?php
+header("Content-Type: application/json");
+error_reporting(E_ALL); // Enable all error reporting
+ini_set('display_errors', 1); // Display errors directly in the output
+
+// Database connection details
+$servername = "localhost";
+$username = "root"; // Default XAMPP username
+$password = "";     // Default XAMPP password
+$dbname = "elocal_db"; // Your database name
+
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    echo json_encode(['success' => false, 'message' => 'Database connection failed: ' . $conn->connect_error]);
+    exit();
+}
+
+$items = [];
+
+// Fetch food items
+try {
+    $sql_food = "SELECT id, name, price, description, city, image, 'food' as type, season FROM food";
+    $result_food = $conn->query($sql_food);
+
+    if ($result_food) {
+        while ($row = $result_food->fetch_assoc()) {
+            $items[] = $row;
+        }
+    }
+} catch (mysqli_sql_exception $e) {
+    // Log error but continue if food table doesn't exist
+    error_log("Error fetching food items: " . $e->getMessage());
+    // Optionally, you can send this to the frontend as a warning, but for now, just log.
+}
+
+// Fetch place items
+try {
+    $sql_places = "SELECT id, name, description, city, image, map_link as map, 'place' as type, season FROM places";
+    $result_places = $conn->query($sql_places);
+
+    if ($result_places) {
+        while ($row = $result_places->fetch_assoc()) {
+            $items[] = $row;
+        }
+    }
+} catch (mysqli_sql_exception $e) {
+    // Log error but continue if places table doesn't exist
+    error_log("Error fetching place items: " . $e->getMessage());
+    // Optionally, you can send this to the frontend as a warning, but for now, just log.
+}
+
+$conn->close();
+
+echo json_encode(['success' => true, 'items' => $items]);
+exit();
+?>

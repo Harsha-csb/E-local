@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js"></script>
+</head>
+<body>
+  <!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="container header-inner">
+
+    <a href="index.html" class="brand">
+      E-LOCAL <span class="earth">🌍</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="places.php">Places</a>
+      <a href="hidden.php">Hidden Gems</a>
+      <a href="food.php">Food</a>
+      <a href="routes.php">Routes</a>
+      <a href="events.php">Events</a>
+    </nav>
+
+    <div class="nav-actions">
+      <input id="globalSearch" placeholder="Search city / place..." />
+      <button class="btn small" id="globalSearchButton">Search</button>
+      <button class="btn ghost small" id="themeToggle">🌓</button>
+
+      <button class="btn ghost" id="loginButton">Login</button>
+
+    </div>
+
+  </div>
+</header>
+    <div class="container">
+        <h2>Register</h2>
+        <form id="registrationForm">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password:</label>
+                <input type="password" id="confirm_password" name="confirm_password" required>
+            </div>
+            <button type="submit">Register</button>
+        </form>
+        <p id="message" class="message"></p>
+    </div>
+
+</body>
+</html>

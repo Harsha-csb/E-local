@@ -1,0 +1,986 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ================= BODY ================= */
+body {
+  background: linear-gradient(
+    120deg,
+    #fde2e4,
+    #e0f2fe,
+    #e8f5e9,
+    #fffde7
+  );
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  color: #1f2937;
+  line-height: 1.7;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================= DARK MODE ================= */
+body.dark {
+  background: linear-gradient(120deg, #020617, #0f172a, #020617);
+  color: #e5e7eb;
+}
+
+/* ================= COMMON ================= */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.section.soft {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(16px);
+}
+
+body.dark .section.soft {
+  background: rgba(15,23,42,0.85);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 70px;
+  font-weight: 700;
+}
+
+/* ================= HEADER ================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+body.dark .site-header {
+  background: rgba(2,6,23,0.92);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+/* ================= BRAND ================= */
+.brand {
+  font-size: 1.9rem;
+  font-weight: 700;
+  background: linear-gradient(90deg,#3b82f6,#06b6d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-clip: text;
+  background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand span {
+  color: #22d3ee;
+  font-size: 1.4rem;
+  filter: drop-shadow(0 0 6px rgba(34,211,238,0.6));
+}
+
+body.dark .brand {
+  background: linear-gradient(90deg,#60a5fa,#22d3ee);
+  -webkit-background-clip: text;
+}
+
+body.dark .brand span {
+  color: #38bdf8;
+}
+
+/* ================= NAV ================= */
+.main-nav a {
+  margin: 0 14px;
+  font-weight: 500;
+  position: relative;
+  color: #1f2937;
+}
+
+body.dark .main-nav a {
+  color: #e5e7eb;
+}
+
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg,#9333ea,#3b82f6);
+  transition: width 0.3s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a.active::after {
+  width: 100%;
+}
+
+/* ================= NAV ACTIONS ================= */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.user-profile-info {
+  margin-right: 10px;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+body.dark .user-profile-info {
+  color: #e5e7eb;
+}
+
+.profile-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid rgba(59,130,246,0.7);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+}
+
+body.dark .profile-button {
+  background-color: rgba(30,41,59,0.9);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.profile-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(59,130,246,0.2);
+}
+
+.profile-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nav-actions input {
+  padding: 10px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(199,210,254,0.6); /* Adjusted border for glassmorphism */
+  outline: none;
+  background: rgba(255,255,255,0.6); /* Adjusted for glassmorphism */
+  backdrop-filter: blur(8px); /* Glassmorphism effect */
+}
+
+body.dark .nav-actions input {
+  background: rgba(30,41,59,0.9);
+  color: #e5e7eb;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  padding: 12px 22px;
+  background: rgba(59,130,246,0.8); /* Adjusted for glassmorphism */
+  backdrop-filter: blur(10px); /* Glassmorphism effect */
+  color: #fff;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.3); /* Subtle border */
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.35s ease;
+}
+
+.btn:hover {
+  background: rgba(59,130,246,0.9); /* Darker on hover */
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(59,130,246,0.35);
+}
+
+.btn.outline {
+  background: rgba(255,255,255,0.2); /* Glassmorphism background */
+  border: 2px solid rgba(59,130,246,0.7); /* Adjusted border for glassmorphism */
+  color: #3b82f6;
+  backdrop-filter: blur(8px); /* Glassmorphism effect */
+}
+
+.btn.ghost {
+  background: rgba(255,255,255,0.1); /* Subtle glassmorphism background */
+  color: #3b82f6;
+  backdrop-filter: blur(8px); /* Glassmorphism effect */
+  border: 1px solid rgba(59,130,246,0.3); /* Subtle border */
+}
+
+.btn.ghost:hover {
+  background: rgba(255,255,255,0.2); /* Slightly more opaque on hover */
+  box-shadow: 0 8px 20px rgba(59,130,246,0.2);
+}
+
+.btn.small {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+.btn.large {
+  font-size: 1.1rem;
+  padding: 18px 40px;
+}
+
+/* ================= HERO ================= */
+.hero {
+  padding: 100px 0; /* Adjusted padding */
+  position: relative;
+  overflow: hidden;
+  display: flex; /* Added flex for centering content */
+  align-items: center; /* Center content vertically */
+  justify-content: center; /* Center content horizontally */
+  min-height: 70vh; /* Ensure it takes up enough vertical space */
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1526778548025-9d5258463c47?q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=1920&h=1080&fit=crop') center center / cover no-repeat; /* Subtle world map background image */
+  opacity: 0.08; /* Very subtle opacity */
+  z-index: -1; /* Ensure it's behind content */
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(253, 230, 138, 0.3), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(103, 232, 249, 0.3), transparent 45%);
+  z-index: -1; /* Ensure it's behind content */
+}
+
+.hero-symbol-globe {
+  content: '';
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  top: 20%;
+  right: 10%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23facc15' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'%3E%3C/path%3E%3Cpath d='M2 12h20'%3E%3C/path%3E%3C/svg%3E"); /* Globe icon */
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.08;
+  filter: blur(2px);
+  z-index: -1;
+  animation: float 10s ease-in-out infinite alternate;
+}
+
+.hero-symbol-camera {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  bottom: 10%;
+  left: 15%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ef4444' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'%3E%3C/path%3E%3Ccircle cx='12' cy='13' r='4'%3E%3C/circle%3E%3C/svg%3E"); /* Camera icon */
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.08;
+  filter: blur(2px);
+  z-index: -1;
+  animation: rotateAndFloat 12s ease-in-out infinite alternate-reverse;
+}
+
+.hero-symbol-backpack {
+  content: '';
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  top: 50%;
+  left: 5%;
+  transform: translateY(-50%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'%3E%3C/path%3E%3Cpolyline points='14 2 14 8 20 8'%3E%3C/polyline%3E%3C/svg%3E"); /* Backpack icon */
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.08;
+  filter: blur(2px);
+  z-index: -1;
+  animation: floatAndScale 14s ease-in-out infinite alternate;
+}
+
+body.dark .hero::before {
+  background:
+    radial-gradient(circle at top left, #1e293b, transparent 50%),
+    radial-gradient(circle at bottom right, #0ea5e9, transparent 50%);
+}
+
+.hero-content::before {
+  content: '';
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  top: -30px;
+  left: -60px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cpolygon points='16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'%3E%3C/polygon%3E%3C/svg%3E"); /* Compass icon */
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.08; /* Very subtle */
+  filter: blur(2px); /* Blurred effect */
+  z-index: -1;
+  transition: all 0.5s ease;
+  animation: rotateAndFloat 15s ease-in-out infinite alternate;
+}
+
+.hero-content::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  bottom: -40px;
+  right: -50px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2306b6d4' stroke='%2306b6d4' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'%3E%3C/path%3E%3Ccircle cx='12' cy='10' r='3'%3E%3C/circle%3E%3C/svg%3E"); /* Map pin icon */
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.08; /* Very subtle */
+  filter: blur(2px); /* Blurred effect */
+  z-index: -1;
+  transition: all 0.5s ease;
+  animation: floatAndScale 18s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes rotateAndFloat {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(10px, 10px) rotate(5deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes floatAndScale {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-10px, -10px) scale(1.02); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.hero-content {
+  position: relative;
+  max-width: 760px;
+  z-index: 1; /* Ensure content is above pseudo-elements */
+}
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.75);
+  padding: 10px 22px;
+  border-radius: 50px;
+  margin-bottom: 22px;
+  font-size: 0.9rem;
+  backdrop-filter: blur(10px);
+}
+
+body.dark .badge {
+  background: rgba(30,41,59,0.8);
+}
+
+/* ================= SEARCH ================= */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 50px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+body.dark .search-box {
+  background: rgba(30,41,59,0.95);
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  flex: 1;
+  padding: 14px 18px;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.4); /* Subtle glassmorphism background */
+  border-radius: 40px; /* Rounded corners for consistency */
+  backdrop-filter: blur(5px); /* Glassmorphism effect */
+}
+
+.search-btn {
+  background: rgba(250,204,21,0.8); /* Adjusted for glassmorphism */
+  color: #1f2937;
+  border: 1px solid rgba(255,255,255,0.3); /* Subtle border */
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  backdrop-filter: blur(10px); /* Glassmorphism effect */
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  background: rgba(250,204,21,0.9); /* Darker on hover */
+  box-shadow: 0 15px 30px rgba(250,204,21,0.3);
+}
+
+/* ================= STEPS ================= */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  justify-content: center;
+  background: rgba(255,255,255,0.65); /* Glassmorphism background */
+  backdrop-filter: blur(16px); /* Glassmorphism effect */
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+  border: 1px solid rgba(255,255,255,0.3); /* Subtle border */
+  transition: all 0.3s ease;
+  justify-content: center;
+}
+
+.step {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(18px);
+  padding: 36px;
+  border-radius: 24px;
+  text-align: center;
+}
+
+body.dark .step {
+  background: rgba(30,41,59,0.85);
+}
+
+.step span {
+  display: inline-block;
+  background: linear-gradient(135deg,#9333ea,#3b82f6);
+  color: #fff;
+  width: 52px;
+  height: 52px;
+  line-height: 52px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+/* ================= CTA ================= */
+.cta {
+  background: linear-gradient(135deg,#22c55e,#06b6d4);
+  color: #fff;
+  text-align: center;
+  padding: 110px 0;
+}
+
+/* ================= FOOTER ================= */
+.site-footer {
+  background: rgba(2,6,23,0.95);
+  color: #cbd5f5;
+  text-align: center;
+  padding: 28px;
+  font-size: 0.9rem;
+}
+
+/* ================= MODAL ================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: rgba(255,255,255,0.75); /* More translucent */
+  backdrop-filter: blur(20px); /* Stronger glassmorphism effect */
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15); /* More prominent shadow */
+  border: 1px solid rgba(255,255,255,0.4); /* Clearer border */
+}
+
+body.dark .modal-content {
+  background: rgba(15,23,42,0.9); /* Slightly more opaque in dark mode */
+  color: #e5e7eb;
+  border: 1px solid rgba(255,255,255,0.15); /* Softer border in dark mode */
+}
+/* ================= SEASON FILTER ================= */
+
+.season-filter {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.season-btn {
+  padding: 10px 22px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.season-btn:hover {
+  transform: translateY(-2px);
+}
+
+.season-btn.active {
+  background: linear-gradient(135deg,#3b82f6,#06b6d4);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(59,130,246,0.4);
+}
+
+/* DARK MODE */
+body.dark .season-btn {
+  background: rgba(30,41,59,0.8);
+  color: #e5e7eb;
+}
+/* ================= SEASON BADGE ================= */
+
+.season-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+
+.season-badge.summer {
+  background: linear-gradient(135deg,#facc15,#fb923c);
+}
+
+.season-badge.monsoon {
+  background: linear-gradient(135deg,#38bdf8,#0ea5e9);
+}
+
+.season-badge.winter {
+  background: linear-gradient(135deg,#60a5fa,#6366f1);
+}
+
+
+/* ================= AUDIENCE CARD ================= */
+.audience-card {
+  background: rgba(255,255,255,0.75); /* Slightly more opaque */
+  backdrop-filter: blur(12px); /* Increased blur */
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.audience-card h4 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #06b6d4; /* Accent color for headings */
+}
+
+.audience-card p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.audience-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+
+/* ================= LOGIN FORM ================= */
+.login-container {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 30px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.login-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(199,210,254,0.6);
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(5px);
+  outline: none;
+  margin-bottom: 12px;
+}
+
+.login-input:focus {
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+body.dark .login-container {
+  background: rgba(15,23,42,0.85);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+body.dark .login-input {
+  background: rgba(30,41,59,0.9);
+  border-color: rgba(255,255,255,0.2);
+  color: #e5e7eb;
+}
+
+/* ================= FORM (IMPROVED – SIMPLE) ================= */
+
+.form-card {
+  max-width: 820px;
+  margin: auto;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(18px);
+  border-radius: 26px;
+  padding: 42px;
+  box-shadow: 0 35px 90px rgba(0,0,0,0.15);
+}
+
+body.dark .form-card {
+  background: rgba(30,41,59,0.9);
+}
+
+.form-card h3 {
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  opacity: 0.85;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.4); /* Softer border for glassmorphism */
+  font-size: 1rem;
+  background: rgba(255,255,255,0.7); /* More translucent */
+  backdrop-filter: blur(10px); /* Glassmorphism effect */
+  transition: border 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.25);
+}
+
+body.dark .form-group input,
+body.dark .form-group select,
+body.dark .form-group textarea {
+  background: rgba(15,23,42,0.8); /* Slightly more opaque in dark mode */
+  color: #e5e7eb;
+  border-color: rgba(255,255,255,0.15); /* Softer border in dark mode */
+}
+
+/* IMAGE INPUT */
+.form-group input[type="file"] {
+  padding: 10px;
+  background: transparent;
+}
+
+/* OR DIVIDER */
+.or-divider {
+  text-align: center;
+  margin: 14px 0;
+  opacity: 0.6;
+  font-size: 0.9rem;
+}
+
+/* SUBMIT BUTTON */
+.form-submit {
+  text-align: center;
+  margin-top: 35px;
+}
+
+/* ================= FEATURES ================= */
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  padding: 20px 0;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.75); /* Slightly more opaque */
+  backdrop-filter: blur(12px); /* Increased blur */
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.feature-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  color: #3b82f6; /* Accent color for headings */
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #4b5563;
+  overflow-wrap: break-word;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+body.dark .feature-card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ================= CHATBOT ================= */
+.chatbot-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.chatbot-icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 25px rgba(59, 130, 246, 0.5);
+}
+
+.chatbot-window {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 350px;
+  height: 500px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  overflow: hidden;
+  transform: translateY(100%) scale(0.8);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+.chatbot-window.open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+body.dark .chatbot-window {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.chatbot-header {
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  color: #fff;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.chatbot-close-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.chatbot-close-btn:hover {
+  opacity: 1;
+}
+
+.chatbot-messages {
+  flex-grow: 1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chatbot-message {
+  max-width: 80%;
+  padding: 10px 15px;
+  border-radius: 15px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.chatbot-message.user {
+  align-self: flex-end;
+  background-color: #e0f2fe; /* Light blue */
+  color: #1f2937;
+  border-bottom-right-radius: 2px;
+}
+
+body.dark .chatbot-message.user {
+  background-color: #3b82f6;
+  color: #fff;
+}
+
+.chatbot-message.bot {
+  align-self: flex-start;
+  background-color: #f0f4f8; /* Light gray */
+  color: #1f2937;
+  border-bottom-left-radius: 2px;
+}
+
+body.dark .chatbot-message.bot {
+  background-color: #475569;
+  color: #e5e7eb;
+}
+
+.chatbot-input-area {
+  display: flex;
+  padding: 15px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+body.dark .chatbot-input-area {
+  background: rgba(15, 23, 42, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chatbot-input-area input {
+  flex-grow: 1;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-size: 0.95rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(5px);
+  transition: border-color 0.2s ease;
+}
+
+body.dark .chatbot-input-area input {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e5e7eb;
+}
+
+.chatbot-input-area input:focus {
+  border-color: #3b82f6;
+}
+
+.chatbot-input-area button {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 18px;
+  margin-left: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s ease;
+}
+
+.chatbot-input-area button:hover {
+  background: #2563eb;
+}

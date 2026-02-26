@@ -1,0 +1,13 @@
+{
+    "require": {
+        "botman/botman": "^2.8",
+        "symfony/cache": "^5.0",
+        "botman/driver-web": "^1.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true
+        },
+        "cache-dir": "vendor/composer-cache"
+    }
+}

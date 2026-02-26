@@ -1,0 +1,65 @@
+[30-Dec-2025 10:03:29 Europe/Berlin] PHP Fatal error:  Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\E-local\backend\update_item.php:101
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(101): mysqli_stmt->bind_param('ssssss', 'fghj', 'fghj', 'tyui', 'backend/uploads...', 'https://www.goo...', '', '6')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 101
+[30-Dec-2025 10:03:30 Europe/Berlin] PHP Fatal error:  Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\E-local\backend\update_item.php:101
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(101): mysqli_stmt->bind_param('ssssss', 'fghj', 'fghj', 'tyui', 'backend/uploads...', 'https://www.goo...', '', '6')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 101
+[30-Dec-2025 10:03:30 Europe/Berlin] PHP Fatal error:  Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\E-local\backend\update_item.php:101
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(101): mysqli_stmt->bind_param('ssssss', 'fghj', 'fghj', 'tyui', 'backend/uploads...', 'https://www.goo...', '', '6')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 101
+[30-Dec-2025 10:03:30 Europe/Berlin] PHP Fatal error:  Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\E-local\backend\update_item.php:101
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(101): mysqli_stmt->bind_param('ssssss', 'fghj', 'fghj', 'tyui', 'backend/uploads...', 'https://www.goo...', '', '6')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 101
+[30-Dec-2025 10:04:56 Europe/Berlin] PHP Fatal error:  Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\xampp\htdocs\E-local\backend\update_item.php:101
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(101): mysqli_stmt->bind_param('ssssss', 'fghj', 'fghj', 'tyui', 'backend/uploads...', 'https://www.goo...', '', '6')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 101
+[23-Feb-2026 12:34:39 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'map_link' in 'field list' in C:\xampp\htdocs\E-local\backend\update_item.php:78
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(78): mysqli->prepare('UPDATE `places`...')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 78
+[23-Feb-2026 12:36:00 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'map_link' in 'field list' in C:\xampp\htdocs\E-local\backend\update_item.php:78
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(78): mysqli->prepare('UPDATE `places`...')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 78
+[23-Feb-2026 12:36:05 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'map_link' in 'field list' in C:\xampp\htdocs\E-local\backend\update_item.php:78
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(78): mysqli->prepare('UPDATE `places`...')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 78
+[23-Feb-2026 12:37:17 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'map_link' in 'field list' in C:\xampp\htdocs\E-local\backend\update_item.php:78
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(78): mysqli->prepare('UPDATE `places`...')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 78
+[23-Feb-2026 13:06:34 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'map_link' in 'field list' in C:\xampp\htdocs\E-local\backend\update_item.php:78
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(78): mysqli->prepare('UPDATE `places`...')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 78
+[23-Feb-2026 13:06:40 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'map_link' in 'field list' in C:\xampp\htdocs\E-local\backend\update_item.php:78
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(78): mysqli->prepare('UPDATE `places`...')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 78
+[23-Feb-2026 13:06:44 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'map_link' in 'field list' in C:\xampp\htdocs\E-local\backend\update_item.php:78
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(78): mysqli->prepare('UPDATE `places`...')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 78
+[23-Feb-2026 13:09:23 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'map_link' in 'field list' in C:\xampp\htdocs\E-local\backend\update_item.php:78
+Stack trace:
+#0 C:\xampp\htdocs\E-local\backend\update_item.php(78): mysqli->prepare('UPDATE `places`...')
+#1 {main}
+  thrown in C:\xampp\htdocs\E-local\backend\update_item.php on line 78
